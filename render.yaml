@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: fashion-backend
+    runtime: docker
+    dockerfilePath: Dockerfile.main
+    envVars:
+      - key: PORT
+        value: "8000"
+    ports:
+      - port: 8000
+        protocol: TCP
+
+  - type: web
+    name: fashion-frontend
+    runtime: docker
+    dockerfilePath: Dockerfile.ui
+    envVars:
+      - key: BACKEND_URL
+        value: https://fashion-backend.onrender.com
+    ports:
+      - port: 8501
+        protocol: TCP
